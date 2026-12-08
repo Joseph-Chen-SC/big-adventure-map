@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f4eb">
+  <title>勇者試煉</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="questions.js" defer></script>
+  <script src="game.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <span class="course">國小五年級 <span aria-hidden="true">·</span> 選擇題闖關</span>
+      <dl class="wallet">
+        <div><dt>金幣</dt><dd id="coins">0</dd></div>
+        <div><dt>攻擊力</dt><dd id="power"></dd></div>
+        <div id="charm-stat" hidden><dt>復活符</dt><dd>1</dd></div>
+      </dl>
+    </div>
+  </header>
+
+  <main class="shell">
+    <a class="adventure-return" href="../index.html" target="_top">← 回到大地圖</a>
+    <h1 class="game-title">勇者試煉</h1>
+    <ol id="route" class="route" aria-label="五關進度"></ol>
+
+    <section id="battle" class="battle" aria-label="試煉戰鬥">
+      <div class="encounter">
+        <div class="arena" id="arena">
+          <div class="arena-top">
+            <span id="location" class="location"></span>
+            <span id="hit-marker" class="hit-marker" aria-hidden="true" hidden></span>
+          </div>
+          <div class="portraits">
+            <img class="wizard actor" id="wizard" src="assets/characters/wizard.png" alt="星杖魔法師">
+            <img class="enemy actor" id="enemy" alt="">
+          </div>
+          <div class="arena-names" aria-hidden="true">
+            <span>魔法師</span><span id="enemy-name"></span>
+          </div>
+        </div>
+        <div class="combat-stats">
+          <div class="meter-block">
+            <div class="meter-label"><label for="hp-bar">生命值</label><span id="hp-text"></span></div>
+            <progress id="hp-bar" class="hp-bar" max="100" value="100"></progress>
+          </div>
+          <div class="meter-block">
+            <div class="meter-label"><label for="damage-bar">傷害目標</label><span id="damage-text"></span></div>
+            <progress id="damage-bar" class="damage-bar" max="1" value="0"></progress>
+          </div>
+        </div>
+        <p class="battle-rule" id="battle-rule"></p>
+      </div>
+
+      <div class="quiz" aria-labelledby="question">
+        <div class="quiz-top"><span id="question-number"></span><span id="question-progress"></span></div>
+        <h2 id="question" tabindex="-1"></h2>
+        <div id="options" class="options"></div>
+        <div class="quiz-footer">
+          <div id="feedback" aria-live="polite" aria-atomic="true"></div>
+          <button type="button" class="primary" id="next" hidden></button>
+        </div>
+      </div>
+    </section>
+
+    <section id="shop" class="shop panel" aria-labelledby="shop-title" hidden>
+      <div class="shop-banner">
+        <div class="banner-caption">
+          <span id="cleared-stage"></span>
+          <h2 id="shop-title" tabindex="-1">海邊魔法商店</h2>
+          <p id="shop-reward"></p>
+        </div>
+      </div>
+      <div class="shop-body">
+        <div class="shop-stats" id="shop-stats"></div>
+        <div class="wares" id="wares"></div>
+        <p id="shop-feedback" class="shop-feedback" role="status"></p>
+        <button type="button" class="primary" id="leave-shop"></button>
+      </div>
+    </section>
+
+    <section id="result" class="result panel" aria-labelledby="result-title" hidden>
+      <div class="result-art" id="result-art"></div>
+      <div class="result-body">
+        <h2 id="result-title" tabindex="-1"></h2>
+        <p id="result-message"></p>
+        <dl class="results" id="results"></dl>
+        <button type="button" class="primary" id="retry">再試一次</button>
+        <a class="adventure-return" href="../index.html" target="_top">← 回到大地圖</a>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

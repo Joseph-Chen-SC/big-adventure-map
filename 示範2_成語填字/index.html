@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#394b44">
+  <title>成語填字</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="game.js" defer></script>
+</head>
+<body>
+  <div class="study" aria-hidden="true"></div>
+  <img class="treasures" src="assets/images/treasures.webp" alt="" draggable="false">
+  <main class="game">
+    <a class="adventure-return" href="../index.html" target="_top">← 回到大地圖</a>
+    <header class="masthead">
+      <div class="title-plaque"><h1>成語填字</h1></div>
+      <p>把字卡拖進米字格，完成四字成語。</p>
+    </header>
+
+    <section class="board" id="play" aria-label="成語題目">
+      <div class="round-bar">
+        <h2 id="round-title" tabindex="-1"></h2>
+        <ol class="round-steps" id="round-steps" aria-label="答題進度"></ol>
+        <span class="score" id="score"></span>
+      </div>
+
+      <div class="scroll">
+        <p class="clue"><span>線索</span><strong id="clue"></strong></p>
+        <div class="idiom" id="idiom" role="group" aria-label="四字成語"></div>
+      </div>
+
+      <div class="feedback" id="feedback" role="status" aria-live="polite" aria-atomic="true"></div>
+
+      <section class="bank" aria-labelledby="bank-title" id="bank">
+        <div class="bank-heading">
+          <h3 id="bank-title">備選字卡</h3>
+          <p>也可以先點字卡，再點空格</p>
+        </div>
+        <div class="cards" id="cards"></div>
+      </section>
+
+      <footer class="board-footer" id="board-footer" hidden>
+        <button class="primary-button" id="next" type="button"></button>
+      </footer>
+    </section>
+
+    <section class="board results" id="results" aria-labelledby="result-title" hidden>
+      <h2 id="result-title" tabindex="-1">本輪成績</h2>
+      <p class="total" id="total"></p>
+      <p class="result-summary" id="result-summary"></p>
+      <p class="scoring-note">每格首次答對得 10 分，答錯仍可重試。</p>
+      <h3>成語回顧</h3>
+      <ol class="review" id="review"></ol>
+      <button class="primary-button" id="restart" type="button">再玩一次 <span aria-hidden="true">↻</span></button>
+      <a class="adventure-return" href="../index.html" target="_top">← 回到大地圖</a>
+    </section>
+    <noscript><p class="script-note">請啟用 JavaScript，即可開始遊戲。</p></noscript>
+  </main>
+</body>
+</html>

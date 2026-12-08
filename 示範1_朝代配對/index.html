@@ -1,0 +1,799 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f1e5">
+  <title>古今對對碰｜朝代配對</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #3b3025;
+      --jade: #374943;
+      --rust: #973b2e;
+      --muted: #6f5d48;
+      --line: #dfd1b8;
+      --paper: #fcf8ed;
+      --sans: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      --serif: "Noto Serif TC", "Songti TC", "PMingLiU", serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: #f7f1e5;
+      font-family: var(--sans);
+      -webkit-tap-highlight-color: transparent;
+    }
+    button { color: inherit; font: inherit; }
+    button:focus-visible { outline: 3px solid #496e5f; outline-offset: 3px; }
+    [hidden] { display: none !important; }
+    .shell { width: min(1120px, calc(100% - 64px)); margin-inline: auto; }
+    .topbar {
+      background: #fcf8ee;
+      border-top: 4px solid var(--jade);
+      border-bottom: 1px solid var(--line);
+    }
+    .topbar .shell {
+      min-height: 61px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--jade);
+      font-weight: 800;
+      letter-spacing: .12em;
+    }
+    .brand-seal {
+      display: grid;
+      place-items: center;
+      width: 29px;
+      aspect-ratio: 1;
+      border: 1px solid #8c3025;
+      border-radius: 3px;
+      background: var(--rust);
+      color: #fff5dd;
+      box-shadow: inset 0 0 0 2px #973b2e, inset 0 0 0 3px #f2c4ab;
+      font: bold 17px/1 var(--serif);
+      letter-spacing: 0;
+    }
+    .reset, .secondary {
+      min-height: 42px;
+      padding: 7px 13px;
+      border: 1px solid #bdad91;
+      border-radius: 6px;
+      background: #fffaf0;
+      font-size: .86rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .reset:hover, .secondary:hover { background: #f1e7d3; }
+    .reset span { margin-right: .3em; font-size: 1.1em; }
+    .topbar-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; }
+    .adventure-return { display: inline-flex; align-items: center; color: var(--jade); text-decoration: none; }
+    .adventure-return:focus-visible { outline: 3px solid var(--jade); outline-offset: 2px; }
+    .hero {
+      position: relative;
+      isolation: isolate;
+      display: flex;
+      align-items: center;
+      min-height: 224px;
+      margin-top: 23px;
+      padding: 22px clamp(18px, 4vw, 53px);
+      overflow: hidden;
+      border: 1px solid #cdb58d;
+      border-radius: 12px;
+      background: #e7cfaa url("assets/images/map.jpg") center 47% / cover no-repeat;
+      box-shadow: 0 3px 9px #58442815;
+    }
+    .hero::before {
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      content: "";
+      background: linear-gradient(90deg, #f3e2c3e8 0%, #f5e4c4a8 37%, #f4e6c600 65%);
+    }
+    .hero::after {
+      position: absolute;
+      inset: 7px;
+      z-index: -1;
+      content: "";
+      border: 1px solid #fff3d78c;
+      border-radius: 8px;
+      pointer-events: none;
+    }
+    .hero-copy { text-align: center; }
+    .title {
+      display: grid;
+      place-items: center;
+      width: clamp(300px, 39vw, 478px);
+      min-height: 112px;
+      margin: 0;
+      padding: 8px 26px 13px;
+      color: #3e2d20;
+      background: url("assets/images/title.png") center / 100% 100% no-repeat;
+      font: 800 clamp(2.45rem, 4.45vw, 4.1rem)/1.15 var(--serif);
+      letter-spacing: .105em;
+      text-indent: .105em;
+      white-space: nowrap;
+    }
+    .hero-copy p {
+      margin: 6px 0 0;
+      color: #4e3d2a;
+      font-size: .99rem;
+      font-weight: 700;
+      letter-spacing: .11em;
+    }
+    .guide {
+      display: grid;
+      grid-template-columns: 1fr 210px;
+      align-items: center;
+      gap: 18px;
+      padding: 15px 1px;
+      border-bottom: 1px solid var(--line);
+    }
+    .instructions { margin: 0; font-size: .9rem; line-height: 1.55; }
+    .instructions strong { margin-right: .55em; color: var(--jade); }
+    .progress { display: grid; gap: 5px; font-size: .82rem; font-weight: 750; color: var(--jade); }
+    .progress-label { display: flex; justify-content: space-between; }
+    progress {
+      display: block;
+      width: 100%;
+      height: 7px;
+      border: 0;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #e6dbc8;
+      accent-color: #567165;
+    }
+    progress::-webkit-progress-bar { background: #e6dbc8; }
+    progress::-webkit-progress-value { background: #567165; border-radius: 10px; }
+    progress::-moz-progress-bar { background: #567165; border-radius: 10px; }
+    .board {
+      display: grid;
+      grid-template-columns: .94fr 1.06fr;
+      align-items: start;
+      gap: 19px;
+      margin-block: 15px 25px;
+    }
+    .panel {
+      min-width: 0;
+      overflow: clip;
+      border: 1px solid #d0c1a7;
+      border-radius: 10px;
+      background: var(--paper);
+      box-shadow: 0 2px 5px #5940230e;
+    }
+    .panel-heading {
+      min-height: 46px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 5px;
+      margin: 0;
+      padding: 9px 15px;
+      color: #fff8e9;
+      background: var(--jade);
+    }
+    .panel-heading h2 { margin: 0; font-size: 1rem; font-weight: 800; letter-spacing: .12em; }
+    .panel-heading span { font-size: .76rem; font-weight: 600; color: #e8decc; }
+    .event-panel .panel-heading { background: #77563b; }
+    .era-list, .event-list { display: grid; gap: 7px; padding: 9px; }
+    .era {
+      position: relative;
+      display: grid;
+      grid-template-columns: 77px 66px minmax(0, 1fr);
+      align-items: center;
+      gap: 8px;
+      width: 100%;
+      min-height: 68px;
+      padding: 4px 9px 4px 4px;
+      border: 1px solid #ded1b7;
+      border-radius: 7px;
+      background: #fbf5e8;
+      text-align: left;
+    }
+    .era-art {
+      display: grid;
+      place-items: center;
+      height: 56px;
+      background: #f0e8d6;
+      border-radius: 4px;
+    }
+    .era-art img { display: block; width: 100%; height: 52px; object-fit: contain; }
+    .era-name { color: #44372a; font: 800 1.55rem/1 var(--serif); white-space: nowrap; }
+    .era-complete .era-name { color: var(--jade); }
+    .era-complete { background: #f0f1e6; border-color: #aab8a0; }
+    .era.ready { cursor: pointer; border-style: dashed; border-color: #8d9d84; }
+    .era.ready:hover, .era.over { background: #e9eee0; border: 1px solid #607e68; }
+    .era.wrong { background: #fae7de; border-color: #b8614e; }
+    .slots { min-width: 0; display: grid; gap: 3px; }
+    .slot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2px;
+      min-height: 22px;
+      padding: 1px 5px 1px 6px;
+      border: 1px dashed #cab999;
+      border-radius: 4px;
+      color: #554535;
+      font-size: .76rem;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+    .slot:empty::before { content: "＋"; color: #8d7c5f; font-size: .72rem; }
+    .slot.filled {
+      border: 1px solid #d4c4a6;
+      background: #fcf6e3;
+    }
+    .seal {
+      flex: none;
+      display: inline-grid;
+      place-items: center;
+      width: 19px;
+      height: 17px;
+      border: 1px solid currentColor;
+      border-radius: 2px;
+      color: var(--rust);
+      font: 800 .72rem/1 var(--serif);
+      transform: rotate(-8deg);
+      animation: stamp .24s ease-out both;
+    }
+    @keyframes stamp {
+      from { opacity: .2; transform: rotate(-20deg) scale(1.6); }
+      to { opacity: 1; transform: rotate(-8deg) scale(1); }
+    }
+    .feedback {
+      display: flex;
+      align-items: center;
+      min-height: 40px;
+      margin: 9px 9px 0;
+      padding: 4px 9px;
+      border: 1px solid #e7dcc8;
+      border-radius: 5px;
+      color: #5c4b36;
+      background: #f6efdf;
+      font-size: .8rem;
+      font-weight: 650;
+      line-height: 1.36;
+    }
+    .feedback[data-tone="good"] { color: #385144; background: #edf1e5; border-color: #d3dec8; }
+    .feedback[data-tone="wrong"] { color: #842e23; background: #f9e9e1; border-color: #ebc7b8; }
+    .event-list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px 8px;
+      align-content: start;
+      min-height: 404px;
+    }
+    .event-card {
+      position: relative;
+      display: grid;
+      place-items: center;
+      width: 100%;
+      min-height: 60px;
+      padding: 5px 20px 5px 24px;
+      border: 1px solid #c7ad82;
+      border-radius: 6px;
+      background: #f3e5c7 url("assets/images/scroll.png") center / 100% 100% no-repeat;
+      box-shadow: 0 1px 2px #5e441e25;
+      color: #44301e;
+      text-align: center;
+      font-size: clamp(.85rem, 1.4vw, .98rem);
+      font-weight: 800;
+      line-height: 1.28;
+      cursor: grab;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    .event-card::before {
+      position: absolute;
+      top: 50%;
+      left: 10px;
+      width: 9px;
+      height: 15px;
+      content: "";
+      background: radial-gradient(circle, #90754d 1px, transparent 1.2px) 0 0 / 4px 5px;
+      transform: translateY(-50%);
+    }
+    .event-card:hover { border-color: #9f8050; }
+    .event-card[aria-pressed="true"] {
+      outline: 2px solid #567768;
+      outline-offset: -2px;
+    }
+    .event-card.source { opacity: .38; }
+    .event-card.drag-ghost {
+      position: fixed;
+      z-index: 2;
+      top: 0;
+      left: 0;
+      margin: 0;
+      opacity: .98;
+      pointer-events: none;
+      cursor: grabbing;
+      box-shadow: 0 8px 24px #4c39164f;
+      will-change: transform;
+    }
+    body.dragging { cursor: grabbing; }
+    dialog {
+      width: min(400px, calc(100% - 36px));
+      padding: 25px 24px;
+      border: 1px solid #a8875c;
+      border-radius: 12px;
+      background: #fff8e7;
+      color: var(--ink);
+      text-align: center;
+      box-shadow: 0 12px 40px #35271850;
+    }
+    dialog::backdrop { background: #32291c80; }
+    .victory-seal {
+      display: inline-block;
+      margin: 4px;
+      padding: 8px;
+      border: 2px solid var(--rust);
+      border-radius: 4px;
+      color: var(--rust);
+      font: 800 1.65rem/1 var(--serif);
+      transform: rotate(-7deg);
+    }
+    dialog h2 { margin: 12px 0 6px; color: var(--jade); font-size: 1.35rem; }
+    dialog p { margin: 0 0 16px; line-height: 1.55; }
+    .dialog-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; }
+    .primary { background: var(--jade); color: #fff8e9; border-color: var(--jade); }
+    .primary:hover { background: #4c6358; }
+    @media (max-width: 760px) {
+      .shell { width: calc(100% - 28px); }
+      .board { gap: 10px; }
+      .era { grid-template-columns: 49px 55px minmax(0, 1fr); gap: 5px; }
+      .era-name { font-size: 1.33rem; }
+      .event-card { padding-inline: 18px 12px; }
+      .event-card::before { left: 6px; }
+    }
+    @media (max-width: 600px) {
+      .shell { width: calc(100% - 20px); }
+      .topbar .shell { min-height: 53px; }
+      .hero {
+        min-height: 181px;
+        justify-content: center;
+        margin-top: 11px;
+        padding: 13px 7px;
+        background-position: center 40%;
+      }
+      .hero::before { background: linear-gradient(0deg, #f6e6c4d4, #f6e6c435); }
+      .title { width: min(81vw, 360px); min-height: 82px; font-size: clamp(1.95rem, 9vw, 3.05rem); }
+      .hero-copy p { font-size: .83rem; letter-spacing: .05em; }
+      .guide { grid-template-columns: 1fr; gap: 7px; padding-block: 9px; }
+      .instructions { font-size: .84rem; }
+      .progress { gap: 3px; }
+      .board { grid-template-columns: .97fr 1.03fr; gap: 7px; margin-top: 9px; }
+      .era-panel { position: sticky; top: 6px; }
+      .panel { border-radius: 7px; }
+      .panel-heading { min-height: 37px; padding: 6px 7px; }
+      .panel-heading h2 { font-size: .88rem; letter-spacing: .07em; }
+      .panel-heading span { font-size: .64rem; }
+      .era-list, .event-list { gap: 5px; padding: 5px; }
+      .era {
+        grid-template-columns: 37px minmax(0, 1fr);
+        grid-template-rows: 27px auto;
+        min-height: 70px;
+        gap: 2px 5px;
+        padding: 2px 4px 3px;
+      }
+      .era-art { height: 27px; }
+      .era-art img { height: 28px; }
+      .era-name { font-size: 1.16rem; }
+      .slots { grid-column: 1 / -1; gap: 2px; }
+      .slot { min-height: 15px; padding: 0 3px; font-size: .64rem; }
+      .slot:empty::before { font-size: .58rem; }
+      .seal { width: 13px; height: 12px; font-size: .55rem; }
+      .feedback {
+        position: sticky;
+        z-index: 1;
+        top: 6px;
+        min-height: 46px;
+        margin: 5px 5px 0;
+        padding: 4px 5px;
+        font-size: .73rem;
+      }
+      .event-list { grid-template-columns: 1fr; min-height: 0; padding-bottom: 7px; }
+      .event-card { min-height: 51px; font-size: .83rem; }
+    }
+    @media (max-width: 600px) and (max-height: 540px) {
+      .era-panel { position: static; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .seal { animation: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="shell">
+      <div class="brand"><span class="brand-seal" aria-hidden="true">史</span>朝代配對</div>
+      <div class="topbar-actions">
+        <a class="secondary adventure-return" href="../index.html" target="_top">← 回到大地圖</a>
+        <button class="reset" id="reset" type="button"><span aria-hidden="true">↻</span>重新開始</button>
+      </div>
+    </div>
+  </header>
+  <main class="shell">
+    <header class="hero">
+      <div class="hero-copy">
+        <h1 class="title">古今對對碰</h1>
+        <p>六個朝代，十二件歷史大事</p>
+      </div>
+    </header>
+    <section class="guide" aria-label="玩法與進度">
+      <p class="instructions"><strong>玩法</strong>把事件卷軸拖到對應的朝代。也可以先點卷軸，再點朝代。</p>
+      <label class="progress">
+        <span class="progress-label"><span>配對進度</span><span id="score">0 / 12</span></span>
+        <progress id="progress" value="0" max="12">0 / 12</progress>
+      </label>
+    </section>
+    <div class="board">
+      <section class="panel era-panel" aria-labelledby="era-heading">
+        <div class="panel-heading"><h2 id="era-heading">朝代</h2><span>每朝兩件</span></div>
+        <div class="era-list" id="eras"></div>
+      </section>
+      <section class="panel event-panel" aria-labelledby="event-heading">
+        <div class="panel-heading"><h2 id="event-heading">事件卷軸</h2><span id="remaining">剩下 12 件</span></div>
+        <p class="feedback" id="feedback" role="status" aria-atomic="true">選一張卷軸，找找它屬於哪個朝代。</p>
+        <div class="event-list" id="events"></div>
+      </section>
+    </div>
+  </main>
+  <dialog id="victory" aria-labelledby="victory-heading">
+    <span class="victory-seal" aria-hidden="true">過關</span>
+    <h2 id="victory-heading">十二件大事配對成功！</h2>
+    <p>六個朝代的事件卷軸都已蓋章。</p>
+    <div class="dialog-actions">
+      <a class="secondary adventure-return" href="../index.html" target="_top">← 回到大地圖</a>
+      <form method="dialog"><button class="secondary" type="submit">回看配對</button></form>
+      <button class="secondary primary" id="play-again" type="button">再玩一次</button>
+    </div>
+  </dialog>
+  <script>
+    const dynasties = [
+      { id: "qin", name: "秦朝", events: ["統一六國", "統一度量衡"] },
+      { id: "han", name: "漢朝", events: ["張騫出使西域", "司馬遷撰寫《史記》"] },
+      { id: "tang", name: "唐朝", events: ["貞觀之治", "鑑真東渡日本"] },
+      { id: "song", name: "宋朝", events: ["畢昇發明活字印刷", "官府發行交子"] },
+      { id: "ming", name: "明朝", events: ["鄭和下西洋", "《本草綱目》刊行"] },
+      { id: "qing", name: "清朝", events: ["平定三藩之亂", "編纂《四庫全書》"] }
+    ];
+    const allEvents = dynasties.flatMap(era => era.events.map((title, index) => ({
+      id: era.id + index,
+      era: era.id,
+      title
+    })));
+    const erabox = document.querySelector("#eras");
+    const eventbox = document.querySelector("#events");
+    const feedback = document.querySelector("#feedback");
+    const victory = document.querySelector("#victory");
+    const reset = document.querySelector("#reset");
+    const score = document.querySelector("#score");
+    const remaining = document.querySelector("#remaining");
+    const progress = document.querySelector("#progress");
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const initialFeedback = feedback.textContent;
+    const matched = new Set();
+    let selected = null;
+    let gesture = null;
+    let returning = null;
+    let frame = 0;
+    let ignoreClick = false;
+    let victoryTimer = 0;
+    let previousOrder = "";
+
+    function shuffledEvents() {
+      const deck = [...allEvents];
+      for (let index = deck.length - 1; index > 0; index -= 1) {
+        const swap = Math.floor(Math.random() * (index + 1));
+        [deck[index], deck[swap]] = [deck[swap], deck[index]];
+      }
+      const order = deck.map(card => card.id).join(",");
+      if (order === previousOrder) deck.push(deck.shift());
+      previousOrder = deck.map(card => card.id).join(",");
+      return deck;
+    }
+
+    function message(text, tone = "") {
+      feedback.dataset.tone = tone;
+      feedback.textContent = text;
+    }
+
+    function updateProgress() {
+      const count = matched.size;
+      const total = allEvents.length;
+      score.textContent = count + " / " + total;
+      remaining.textContent = count === total ? "卷軸已全部歸位" : "剩下 " + (total - count) + " 件";
+      progress.value = count;
+      progress.max = total;
+      progress.textContent = score.textContent;
+    }
+
+    function select(card) {
+      if (selected) selected.setAttribute("aria-pressed", "false");
+      selected = card;
+      if (card) card.setAttribute("aria-pressed", "true");
+      for (const era of erabox.children) era.classList.toggle("ready", Boolean(card));
+    }
+
+    function clearWrong() {
+      erabox.querySelector(".wrong")?.classList.remove("wrong");
+    }
+
+    function playRound() {
+      cancelGesture();
+      clearReturn();
+      clearTimeout(victoryTimer);
+      if (victory.open) victory.close();
+      select(null);
+      matched.clear();
+      erabox.replaceChildren();
+      eventbox.replaceChildren();
+
+      for (const era of dynasties) {
+        const tile = document.createElement("button");
+        tile.type = "button";
+        tile.className = "era";
+        tile.dataset.era = era.id;
+        tile.dataset.name = era.name;
+        tile.innerHTML =
+          '<span class="era-art"><img alt="" src="assets/images/' + era.id + '.png"></span>' +
+          '<span class="era-name">' + era.name + '</span>' +
+          '<span class="slots"><span class="slot"></span><span class="slot"></span></span>';
+        describeEra(tile);
+        tile.addEventListener("click", () => {
+          if (selected) tryMatch(selected, tile);
+          else message("先選一張事件卷軸，再選它的朝代。");
+        });
+        erabox.append(tile);
+      }
+
+      for (const event of shuffledEvents()) {
+        const card = document.createElement("button");
+        card.type = "button";
+        card.className = "event-card";
+        card.dataset.event = event.id;
+        card.textContent = event.title;
+        card.setAttribute("aria-pressed", "false");
+        card.addEventListener("pointerdown", startGesture);
+        card.addEventListener("click", clickCard);
+        eventbox.append(card);
+      }
+      updateProgress();
+      message(initialFeedback);
+    }
+
+    function describeEra(tile) {
+      const names = Array.from(tile.querySelectorAll(".slot.filled"), slot => slot.firstElementChild.textContent);
+      const detail = names.length ? "，已配對「" + names.join("」、「") + "」" : "";
+      tile.setAttribute("aria-label", tile.dataset.name + "，已配對 " + names.length + " 件" + detail);
+    }
+
+    function clickCard(click) {
+      if (ignoreClick && click.detail > 0) {
+        ignoreClick = false;
+        return;
+      }
+      const card = click.currentTarget;
+      clearWrong();
+      if (selected === card) {
+        select(null);
+        message(initialFeedback);
+        return;
+      }
+      select(card);
+      message("已選「" + card.textContent + "」，請點選朝代。");
+    }
+
+    function tryMatch(card, tile) {
+      const event = allEvents.find(entry => entry.id === card.dataset.event);
+      if (!event || matched.has(event.id)) return false;
+      select(null);
+      clearWrong();
+      if (event.era !== tile.dataset.era) {
+        tile.classList.add("wrong");
+        message("再試一次！「" + event.title + "」不屬於" + tile.dataset.name + "。", "wrong");
+        return false;
+      }
+
+      const slot = tile.querySelector(".slot:not(.filled)");
+      const title = document.createElement("span");
+      const seal = document.createElement("span");
+      title.textContent = event.title;
+      seal.className = "seal";
+      seal.textContent = "對";
+      seal.setAttribute("aria-hidden", "true");
+      slot.classList.add("filled");
+      slot.append(title, seal);
+      matched.add(event.id);
+      const complete = !tile.querySelector(".slot:not(.filled)");
+      tile.classList.toggle("era-complete", complete);
+      describeEra(tile);
+      const focusNext = [card, tile].includes(document.activeElement);
+      card.hidden = true;
+      updateProgress();
+      if (focusNext) (eventbox.querySelector("button:not([hidden])") || reset).focus({ preventScroll: true });
+      if (matched.size === allEvents.length) {
+        window.parent.postMessage("adventure:complete", "*");
+        message("過關！十二件歷史大事都已配對。", "good");
+        victoryTimer = setTimeout(() => victory.showModal(), reduceMotion.matches ? 0 : 220);
+      } else {
+        message("配對成功！「" + event.title + "」屬於" + tile.dataset.name + "。", "good");
+      }
+      return true;
+    }
+
+    function startGesture(event) {
+      if (event.button !== 0 || gesture) return;
+      ignoreClick = false;
+      clearReturn();
+      const card = event.currentTarget;
+      const rect = card.getBoundingClientRect();
+      gesture = {
+        pointer: event.pointerId,
+        card,
+        startX: event.clientX,
+        startY: event.clientY,
+        x: event.clientX,
+        y: event.clientY,
+        offsetX: event.clientX - rect.left,
+        offsetY: event.clientY - rect.top,
+        width: rect.width,
+        height: rect.height,
+        ghost: null,
+        target: null
+      };
+      card.setPointerCapture(event.pointerId);
+    }
+
+    function createGhost(drag) {
+      const ghost = document.createElement("div");
+      ghost.className = "event-card drag-ghost";
+      ghost.textContent = drag.card.textContent;
+      ghost.setAttribute("aria-hidden", "true");
+      ghost.style.width = drag.width + "px";
+      ghost.style.height = drag.height + "px";
+      drag.ghost = ghost;
+      drag.card.classList.add("source");
+      document.body.classList.add("dragging");
+      document.body.append(ghost);
+      select(null);
+      clearWrong();
+      message("把「" + drag.card.textContent + "」拖到它的朝代。");
+      frame = requestAnimationFrame(scrollNearEdge);
+    }
+
+    function moveGesture(event) {
+      if (!gesture || event.pointerId !== gesture.pointer) return;
+      const drag = gesture;
+      drag.x = event.clientX;
+      drag.y = event.clientY;
+      if (!drag.ghost && Math.hypot(drag.x - drag.startX, drag.y - drag.startY) >= 7) createGhost(drag);
+      if (!drag.ghost) return;
+      drag.ghost.style.transform = position(drag.x - drag.offsetX, drag.y - drag.offsetY);
+      markTarget(drag);
+    }
+
+    function position(x, y) {
+      return "translate3d(" + x + "px," + y + "px,0)";
+    }
+
+    function markTarget(drag) {
+      const tile = document.elementFromPoint(drag.x, drag.y)?.closest(".era") || null;
+      if (tile === drag.target) return;
+      drag.target?.classList.remove("over");
+      drag.target = tile;
+      tile?.classList.add("over");
+    }
+
+    function scrollNearEdge() {
+      if (!gesture?.ghost) return;
+      const edge = Math.min(77, window.innerHeight / 5);
+      const bottom = window.innerHeight - edge;
+      const distance = gesture.y < edge ? gesture.y - edge : Math.max(0, gesture.y - bottom);
+      if (distance) {
+        window.scrollBy(0, Math.max(-17, Math.min(17, distance * .25)));
+        markTarget(gesture);
+      }
+      frame = requestAnimationFrame(scrollNearEdge);
+    }
+
+    function detachGesture() {
+      const drag = gesture;
+      gesture = null;
+      cancelAnimationFrame(frame);
+      if (!drag) return null;
+      drag.target?.classList.remove("over");
+      if (drag.card.hasPointerCapture(drag.pointer)) drag.card.releasePointerCapture(drag.pointer);
+      document.body.classList.remove("dragging");
+      return drag;
+    }
+
+    function clearReturn() {
+      if (!returning) return;
+      const { drag, animation } = returning;
+      returning = null;
+      animation.cancel();
+      drag.card.classList.remove("source");
+      drag.ghost.remove();
+    }
+
+    function returnCard(drag) {
+      if (reduceMotion.matches) {
+        drag.card.classList.remove("source");
+        drag.ghost.remove();
+        return;
+      }
+      const home = drag.card.getBoundingClientRect();
+      const animation = drag.ghost.animate([
+        { transform: drag.ghost.style.transform },
+        { transform: position(home.left, home.top) }
+      ], { duration: 220, easing: "ease-out" });
+      returning = { drag, animation };
+      animation.onfinish = () => {
+        if (returning?.animation === animation) clearReturn();
+      };
+    }
+
+    function stopGesture(event) {
+      if (!gesture || event.pointerId !== gesture.pointer) return;
+      moveGesture(event);
+      const drag = detachGesture();
+      if (!drag.ghost) return;
+      ignoreClick = true;
+      if (drag.target && tryMatch(drag.card, drag.target)) {
+        drag.card.classList.remove("source");
+        drag.ghost.remove();
+      } else {
+        if (!drag.target) message("請把卷軸放到左邊的朝代框。");
+        returnCard(drag);
+      }
+    }
+
+    function cancelGesture(event) {
+      if (!gesture || (event && event.pointerId !== gesture.pointer)) return;
+      const drag = detachGesture();
+      drag.card.classList.remove("source");
+      drag.ghost?.remove();
+      if (drag.ghost) message(initialFeedback);
+    }
+
+    if (window.parent !== window && new URLSearchParams(location.search).has("adventure")) {
+      for (const link of document.querySelectorAll(".adventure-return")) {
+        link.addEventListener("click", event => {
+          event.preventDefault();
+          window.parent.postMessage("adventure:return", "*");
+        });
+      }
+    }
+    reset.addEventListener("click", playRound);
+    document.addEventListener("pointermove", moveGesture);
+    document.addEventListener("pointerup", stopGesture);
+    document.addEventListener("pointercancel", cancelGesture);
+    document.addEventListener("lostpointercapture", cancelGesture);
+    window.addEventListener("blur", () => cancelGesture());
+    document.querySelector("#play-again").addEventListener("click", () => {
+      playRound();
+      reset.focus({ preventScroll: true });
+      window.scrollTo(0, 0);
+    });
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape" && gesture) cancelGesture();
+      else if (event.key === "Escape" && selected) {
+        select(null);
+        message(initialFeedback);
+      }
+    });
+    playRound();
+  </script>
+</body>
+</html>
